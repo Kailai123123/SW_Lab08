@@ -17,5 +17,14 @@ describe("Election service", () => {
     clock.now.mockReturnValue(new Date("2026-12-06T12:00:00+01:00"));
   });
 
-  test.todo("escribid aquí vuestros tests");
+  test("DNI no válido", async () => {
+    expect(() => service.vote({ dni: "00000000X", candidateId: "latxa" })).toThrow("Invalid DNI");
+  });
+
+  test("09:00 en punto", async () => {
+    clock.now.mockReturnValue(new Date("2026-12-06T09:00:00+01:00"));
+    expect(service.vote({ dni: "12345678Z", candidateId: "latxa" })).toEqual({ message: "Vote registered", candidateId: "latxa", });
+    expect(repository.save).toHaveBeenCalledWith("12345678Z", "latxa");
+  });
+
 });
