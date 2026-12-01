@@ -1,0 +1,24 @@
+{
+  "name": "zerulur-elecciones",
+  "version": "1.0.0",
+  "description": "Elecciones al consejo de Zerulur: API REST para el laboratorio de pruebas.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:open": "node src/server.js --now=2026-12-06T12:00:00+01:00",
+    "start:closed": "node src/server.js --now=2026-12-06T21:00:00+01:00",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand tests/unit",
+    "test:integration": "jest --runInBand tests/integration",
+    "test:coverage": "jest --runInBand --coverage",
+    "test:watch": "jest --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
+}
